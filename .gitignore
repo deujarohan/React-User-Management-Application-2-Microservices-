@@ -1,0 +1,22 @@
+# Dependencies (recreate with: npm install)
+node_modules/
+*/node_modules/
+
+# Environment variables – never commit secrets!
+.env
+*.env.local
+
+# React build output
+frontend/build/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*

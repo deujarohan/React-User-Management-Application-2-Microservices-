@@ -1,0 +1,165 @@
+/* ================================================================
+   EditUserPage.css – Edit-page-specific styles
+   ================================================================ */
+
+/* ── User avatar (initials) ─────────────────────────────────── */
+.edit-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--accent), var(--teal));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: #fff;
+  flex-shrink: 0;
+  box-shadow: 0 4px 20px var(--accent-glow);
+  letter-spacing: 0.02em;
+}
+
+/* ── Delete trigger button (in header) ──────────────────────── */
+.delete-trigger {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+/* ── User metadata strip ────────────────────────────────────── */
+.user-meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 12px 16px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.meta-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.meta-value {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.meta-value.mono {
+  font-family: monospace;
+  font-size: 0.75rem;
+  color: var(--accent-light);
+}
+
+/* ── Danger zone card ───────────────────────────────────────── */
+.danger-zone-card {
+  border-color: var(--danger) !important;
+  background: rgba(255, 77, 109, 0.04) !important;
+}
+
+.danger-title {
+  color: var(--danger) !important;
+}
+
+/* ── Delete confirmation modal ──────────────────────────────── */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: var(--space-xl);
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.modal-dialog {
+  background: var(--bg-card);
+  border: 1px solid var(--danger);
+  border-radius: var(--radius-xl);
+  padding: 40px;
+  max-width: 440px;
+  width: 100%;
+  text-align: center;
+  box-shadow: var(--shadow-card), 0 0 60px var(--danger-glow);
+  animation: modalIn 0.3s ease;
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.92) translateY(20px); }
+  to   { opacity: 1; transform: scale(1)    translateY(0); }
+}
+
+.modal-icon {
+  font-size: 3rem;
+  margin-bottom: var(--space-md);
+  filter: drop-shadow(0 0 12px rgba(255, 77, 109, 0.5));
+}
+
+.modal-title {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: var(--space-sm);
+}
+
+.modal-body {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: var(--space-xl);
+}
+
+.modal-body strong {
+  color: var(--text-primary);
+}
+
+.modal-actions {
+  display: flex;
+  gap: var(--space-sm);
+  justify-content: center;
+}
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .form-panel-header {
+    flex-wrap: wrap;
+  }
+
+  .delete-trigger {
+    margin-left: 0;
+    order: 3;
+    width: 100%;
+  }
+
+  .user-meta-strip {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .modal-dialog {
+    padding: 28px 24px;
+  }
+
+  .modal-actions {
+    flex-direction: column-reverse;
+  }
+}

@@ -1,0 +1,116 @@
+/* ================================================================
+   FormPage.css – Shared layout for Add / Edit pages
+   ================================================================ */
+
+/* Two-column layout: form (left) + sidebar tips (right) */
+.form-page {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+/* ── Form panel (left) ──────────────────────────────────────── */
+.form-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.form-panel-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.form-panel-icon {
+  font-size: 2.2rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.form-panel-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 0 0 4px;
+}
+
+.form-panel-desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* ── Post-submit success state ──────────────────────────────── */
+.post-submit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  padding: var(--space-lg) 0;
+}
+
+.post-submit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+/* ── Tips / sidebar (right) ─────────────────────────────────── */
+.tips-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  position: sticky;
+  top: 90px;   /* below the fixed topbar */
+}
+
+.tips-card {
+  padding: var(--space-lg);
+}
+
+.tips-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: var(--space-sm);
+}
+
+.tips-list {
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tips-list li {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.quick-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 1000px) {
+  .form-page {
+    grid-template-columns: 1fr;
+  }
+
+  .tips-panel {
+    position: static;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .tips-panel {
+    grid-template-columns: 1fr;
+  }
+}

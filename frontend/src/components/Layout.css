@@ -1,0 +1,91 @@
+/* ================================================================
+   Layout.css – Shell layout for authenticated pages
+   ================================================================ */
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ── Main content area (right of sidebar) ──────────────────── */
+.layout-main {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-width: 0; /* prevent flex overflow */
+}
+
+/* ── Top bar ────────────────────────────────────────────────── */
+.layout-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 32px;
+  background: rgba(10, 10, 20, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  gap: 16px;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.topbar-title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* ── Page content ───────────────────────────────────────────── */
+.layout-content {
+  flex: 1;
+  padding: 32px;
+}
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .layout-main {
+    margin-left: 60px;
+  }
+
+  .layout-topbar {
+    padding: 14px 20px;
+  }
+
+  .layout-content {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .layout-topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .topbar-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
